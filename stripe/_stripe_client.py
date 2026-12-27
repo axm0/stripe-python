@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+import stripe  # noqa: IMP101
 from stripe import (
     DEFAULT_API_BASE,
     DEFAULT_CONNECT_API_BASE,
@@ -194,7 +195,11 @@ class StripeClient(object):
             stripe_context=stripe_context,
             stripe_version=stripe_version or _ApiVersion.CURRENT,
             base_addresses=base_addresses,
-            max_network_retries=max_network_retries,
+            max_network_retries=(
+                max_network_retries
+                if max_network_retries is not None
+                else stripe.max_network_retries
+            ),
         )
 
         if http_client is None:
