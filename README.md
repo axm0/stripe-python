@@ -175,11 +175,12 @@ client = StripeClient("sk_test_...", proxy="https://user:pass@example.com:1234")
 
 ### Configuring Automatic Retries
 
-You can enable automatic retries on requests that fail due to a transient
-problem by configuring the maximum number of retries:
+Requests that fail due to a transient problem are automatically retried up to 2
+times by default. You can configure the maximum number of retries, or pass `0`
+to turn them off:
 
 ```python
-client = StripeClient("sk_test_...", max_network_retries=2)
+client = StripeClient("sk_test_...", max_network_retries=3)
 ```
 
 Various errors can trigger a retry, like a connection error or a timeout, and

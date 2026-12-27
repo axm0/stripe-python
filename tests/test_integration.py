@@ -521,7 +521,6 @@ class TestIntegration(object):
             base_addresses={
                 "api": f"http://{MOCK_HOST}:{self.mock_server_port}"
             },
-            max_network_retries=stripe.max_network_retries,
         )
         await client.raw_request_async(
             "post", "/v1/customers", description="My test customer"

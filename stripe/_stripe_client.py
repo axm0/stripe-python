@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+# Used for global variables
 import stripe  # noqa: IMP101
 from stripe import (
     DEFAULT_API_BASE,

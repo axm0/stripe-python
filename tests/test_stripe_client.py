@@ -413,6 +413,35 @@ class TestStripeClient(object):
             max_network_retries=2,
         )
 
+    @pytest.mark.parametrize(
+        "client_option,expected", [(None, 3), (0, 0), (1, 1)]
+    )
+    def test_defaults_to_global_max_network_retries(
+        self, http_client_mock, monkeypatch, client_option, expected
+    ):
+        monkeypatch.setattr(stripe, "max_network_retries", 3)
+        client = stripe.StripeClient(
+            api_key="sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+            max_network_retries=client_option,
+        )
+        http_client_mock.stub_request(
+            "get",
+            path="/v1/customers/cus_xxxxxxxxxxxxx",
+            rbody='{"id": "cus_xxxxxxxxxxxxx","object": "customer"}',
+            rcode=200,
+            rheaders={},
+        )
+
+        client.customers.retrieve("cus_xxxxxxxxxxxxx")
+
+        http_client_mock.assert_requested(
+            "get",
+            path="/v1/customers/cus_xxxxxxxxxxxxx",
+            api_key="sk_test_123",
+            max_network_retries=expected,
+        )
+
     def test_prefers_max_network_retries_in_request_options(
         self, http_client_mock
     ):
